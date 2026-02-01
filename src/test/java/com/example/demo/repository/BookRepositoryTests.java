@@ -1,0 +1,107 @@
+package com.example.demo.repository;
+
+import com.example.demo.entity.Book;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@SpringBootTest
+@ActiveProfiles("test")
+@Transactional
+class BookRepositoryTests {
+
+    @Autowired
+    private BookRepository bookRepository;
+
+    @Test
+    void testSaveAndFindAll() {
+        Book book1 = new Book("one", "Title One", List.of("Author A"));
+        Book book2 = new Book("two", "Title Two", List.of("Author B"));
+
+        bookRepository.save(book1);
+        bookRepository.save(book2);
+
+        List<Book> books = bookRepository.findAll();
+
+        assertThat(books).hasSize(2);
+        assertThat(books)
+                .extracting(Book::getTitle)
+                .containsExactlyInAnyOrder("Title One", "Title Two");
+    }
+
+    @Test
+    void testSaveWithPageCount() {
+        Book book = new Book("three", "Clean Code", List.of("Robert Martin"), 464);
+
+        bookRepository.save(book);
+
+        List<Book> books = bookRepository.findAll();
+
+        assertThat(books).hasSize(1);
+        assertThat(books.get(0).getPageCount()).isEqualTo(464);
+    }
+
+    @Test
+    void testFindAllWhenDatabaseIsEmpty() {
+        List<Book> books = bookRepository.findAll();
+        assertThat(books).isEmpty();
+    }
+
+    @Test
+    void testSaveWithSameIdOverridesExistingRecord() {
+        Book first = new Book("dup", "Old Title", List.of("Old Author"));
+        Book updated = new Book("dup", "New Title", List.of("New Author"), 300);
+
+        bookRepository.save(first);
+        bookRepository.save(updated);
+
+        List<Book> books = bookRepository.findAll();
+
+        assertThat(books).hasSize(1);
+        assertThat(books.get(0).getTitle()).isEqualTo("New Title");
+        assertThat(books.get(0).getPageCount()).isEqualTo(300);
+    }
+
+    // -------- EDGE CASES --------
+
+    @Test
+    void testSaveWhenPageCountIsNull() {
+        Book book = new Book("nullPage", "No Page Count", List.of("Unknown"), null);
+
+        bookRepository.save(book);
+
+        Optional<Book> saved = bookRepository.findById("nullPage");
+
+        assertThat(saved).isPresent();
+        assertThat(saved.get().getPageCount()).isNull();
+    }
+
+    @Test
+    void testSaveWithLongTitleAndAuthor() {
+        String longTitle = "T".repeat(200);
+        List<String> longAuthor = List.of("A".repeat(200));
+
+        Book book = new Book("longFields", longTitle, longAuthor, 123);
+
+        bookRepository.save(book);
+
+        Optional<Book> saved = bookRepository.findById("longFields");
+
+        assertThat(saved).isPresent();
+        assertThat(saved.get().getTitle()).isEqualTo(longTitle);
+        assertThat(saved.get().getAuthor()).isEqualTo(longAuthor);
+    }
+
+    @Test
+    void testFindByIdReturnsEmptyForUnknownId() {
+        Optional<Book> result = bookRepository.findById("does-not-exist");
+        assertThat(result).isEmpty();
+    }
+}

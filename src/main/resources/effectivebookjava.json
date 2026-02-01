@@ -1,0 +1,23 @@
+{
+  "kind": "books#volume",
+  "id": "ka2VUBqHiWkC",
+  "etag": "TFbKyzYwwgE",
+  "selfLink": "https://www.googleapis.com/books/v1/volumes/ka2VUBqHiWkC",
+  "volumeInfo": {
+    "title": "Effective Java",
+    "authors": [
+      "Joshua Bloch"
+    ],
+    "publisher": "Addison-Wesley Professional",
+    "publishedDate": "2008-05-08",
+    "pageCount": 375,
+    "printType": "BOOK",
+    "maturityRating": "NOT_MATURE",
+    "categories": [
+      "Computers"
+    ],
+    "language": "en",
+    "previewLink": "http://books.google.co.uk/books?id=ka2VUBqHiWkC&printsec=frontcover&dq=effective+java&hl=&cd=1&source=gbs_api",
+    "infoLink": "https://play.google.com/store/books/details?id=ka2VUBqHiWkC&source=gbs_api"
+  }
+}
