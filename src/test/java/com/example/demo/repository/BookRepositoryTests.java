@@ -1,6 +1,7 @@
 package com.example.demo.repository;
 
 import com.example.demo.entity.Book;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -21,6 +22,7 @@ class BookRepositoryTests {
     private BookRepository bookRepository;
 
     @Test
+    @DisplayName("Save books and retrieve all records successfully")
     void testSaveAndFindAll() {
         Book book1 = new Book("one", "Title One", List.of("Author A"));
         Book book2 = new Book("two", "Title Two", List.of("Author B"));
@@ -37,6 +39,7 @@ class BookRepositoryTests {
     }
 
     @Test
+    @DisplayName("Save book with page count and verify it is persisted")
     void testSaveWithPageCount() {
         Book book = new Book("three", "Clean Code", List.of("Robert Martin"), 464);
 
@@ -49,12 +52,14 @@ class BookRepositoryTests {
     }
 
     @Test
+    @DisplayName("Find all returns empty list when database has no records")
     void testFindAllWhenDatabaseIsEmpty() {
         List<Book> books = bookRepository.findAll();
         assertThat(books).isEmpty();
     }
 
     @Test
+    @DisplayName("Saving a book with an existing ID overrides the previous record")
     void testSaveWithSameIdOverridesExistingRecord() {
         Book first = new Book("dup", "Old Title", List.of("Old Author"));
         Book updated = new Book("dup", "New Title", List.of("New Author"), 300);
@@ -69,9 +74,9 @@ class BookRepositoryTests {
         assertThat(books.get(0).getPageCount()).isEqualTo(300);
     }
 
-    // -------- EDGE CASES --------
 
     @Test
+    @DisplayName("Save book with null page count without errors")
     void testSaveWhenPageCountIsNull() {
         Book book = new Book("nullPage", "No Page Count", List.of("Unknown"), null);
 
@@ -84,6 +89,7 @@ class BookRepositoryTests {
     }
 
     @Test
+    @DisplayName("Save book with long title and author values")
     void testSaveWithLongTitleAndAuthor() {
         String longTitle = "T".repeat(200);
         List<String> longAuthor = List.of("A".repeat(200));
@@ -100,6 +106,7 @@ class BookRepositoryTests {
     }
 
     @Test
+    @DisplayName("Find by ID returns empty result when book does not exist")
     void testFindByIdReturnsEmptyForUnknownId() {
         Optional<Book> result = bookRepository.findById("does-not-exist");
         assertThat(result).isEmpty();

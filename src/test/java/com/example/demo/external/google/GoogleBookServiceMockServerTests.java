@@ -52,9 +52,8 @@ class GoogleBookServiceMockServerTests {
         server.getDispatcher();
     }
 
-    // ---------- HAPPY PATH ----------
-
     @Test
+    @DisplayName("Search books: returns Effective Java when Google Books API responds successfully")
     void search_mocked_returnsEffectiveJava() throws Exception {
         enqueueFromFile("effectivejava.json");
 
@@ -67,9 +66,8 @@ class GoogleBookServiceMockServerTests {
                 .isEqualTo("Effective Java");
     }
 
-    // ---------- EDGE CASES ----------
-
     @Test
+    @DisplayName("Search books: returns multiple items when API responds with more than one result")
     void search_returnsMultipleItems() {
         server.enqueue(new MockResponse()
                 .setResponseCode(200)
@@ -93,6 +91,7 @@ class GoogleBookServiceMockServerTests {
     }
 
     @Test
+    @DisplayName("Search books: returns empty items list when no books are found")
     void search_returnsEmptyItemsList() {
         server.enqueue(new MockResponse()
                 .setResponseCode(200)
@@ -111,6 +110,7 @@ class GoogleBookServiceMockServerTests {
     }
 
     @Test
+    @DisplayName("Search books: handles item without volumeInfo gracefully")
     void search_returnsItemWithoutVolumeInfo() {
         server.enqueue(new MockResponse()
                 .setResponseCode(200)
@@ -132,6 +132,7 @@ class GoogleBookServiceMockServerTests {
     }
 
     @Test
+    @DisplayName("Search books: supports multiple authors in volume information")
     void search_returnsMultipleAuthors() {
         server.enqueue(new MockResponse()
                 .setResponseCode(200)
@@ -159,6 +160,7 @@ class GoogleBookServiceMockServerTests {
     }
 
     @Test
+    @DisplayName("Search books: throws exception when Google Books API returns 500 error")
     void search_throwsExceptionOnServerError() {
         server.enqueue(new MockResponse().setResponseCode(500));
 
@@ -167,9 +169,8 @@ class GoogleBookServiceMockServerTests {
         ).isInstanceOf(Exception.class);
     }
 
-    // ---------- GET BY ID (TASK REQUIREMENT) ----------
-
     @Test
+    @DisplayName("Get book by ID: returns book details when valid Google book ID is provided")
     void getBookById_returnsBook() {
         server.enqueue(new MockResponse()
                 .setResponseCode(200)

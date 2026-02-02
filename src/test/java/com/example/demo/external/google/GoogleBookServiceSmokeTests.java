@@ -50,10 +50,8 @@ class GoogleBookServiceSmokeTests {
                 () -> mockWebServer.url("/").toString());
     }
 
-    // -------- SEARCH (HAPPY PATH) --------
-
     @Test
-    @DisplayName("")
+    @DisplayName("Search books: returns structured results for 'Effective Java'")
     void search_effectiveJava_returnsStructuredResults() throws Exception {
         enqueueFromFile("effectivejava.json");
 
@@ -65,9 +63,8 @@ class GoogleBookServiceSmokeTests {
         assertThat(result.items()).isNotEmpty();
     }
 
-    // -------- GET BY ID --------
-
     @Test
+    @DisplayName("Get book by ID: returns book details for valid Google book ID")
     void getBookById_returnsBookDetails() throws Exception {
         enqueueFromFile("effectivebookjava.json");
 
@@ -78,9 +75,9 @@ class GoogleBookServiceSmokeTests {
                 .isEqualTo("Effective Java");
     }
 
-    // -------- ERROR SCENARIO --------
 
     @Test
+    @DisplayName("Search books: throws exception when Google Books API returns server error")
     void search_throwsExceptionOnServerError() {
         mockWebServer.enqueue(new MockResponse().setResponseCode(500));
 

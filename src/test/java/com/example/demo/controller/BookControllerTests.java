@@ -5,6 +5,7 @@ import com.example.demo.repository.BookRepository;
 import com.example.demo.service.BookService;
 import com.example.demo.service.google.GoogleBookService;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -41,6 +42,7 @@ class BookControllerTests {
     private GoogleBookService googleBookService;
 
     @Test
+    @DisplayName("Add book: returns 201 Created when book is successfully added using valid Google ID")
     void addBook_fromGoogle_returns201() throws Exception {
         Book saved = new Book(
                 "test-id",
@@ -62,6 +64,7 @@ class BookControllerTests {
     }
 
     @Test
+    @DisplayName("Add book: returns 400 Bad Request when invalid Google ID is provided")
     void addBook_invalidGoogleId_returns400() throws Exception {
         when(bookService.addBookFromGoogle(anyString()))
                 .thenThrow(new IllegalArgumentException("Invalid Google book data"));
